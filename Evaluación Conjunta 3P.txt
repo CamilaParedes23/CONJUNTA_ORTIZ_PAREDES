@@ -1,0 +1,53 @@
+Evaluación Conjunta 3P
+SISTEMA DE FORMACIÓN DE GRUPOS DE INVESTIGACIÓN COLABORATIVA
+Una universidad necesita fomentar la investigación interdisciplinaria. Investigadores de diferentes departamentos (Biología, Informática, Sociología) deben colaborar en proyectos innovadores, pero desconocen potenciales compañeros con intereses complementarios.
+El sistema conecta automáticamente a investigadores según sus líneas de investigación y disponibilidad temporal, formando grupos de trabajo óptimos para proyectos específicos.
+Objetivo:
+Conectar investigadores de distintas disciplinas que compartan líneas de investigación específicas y disponibilidad horaria, para formar grupos colaborativos sin intervención manual. El sistema elimina barreras departamentales y optimiza la creación de equipos multidisciplinarios, acelerando el inicio de proyectos innovadores.
+Los estudiantes deducirán la necesidad de una API REST para:
+* Registrar datos (POST /investigadores).
+* Consultar grupos (GET /grupos?linea=ML-Genética).
+* Gestionar la tabla intermedia (POST /asignaciones).
+
+Entidades
+1. Investigador
+o Atributos: id, nombre, apellido, departamento, experiencia (años).
+o Ejemplo: "Dra. Martínez, Biología, 10 años".
+2. Línea de Investigación
+o Atributos: id, nombre, área 
+o Ejemplo: "Bioinformática", "Área: Biología-Computación"
+3. Disponibilidad
+o Atributos: id, franja_horaria (ej: "Lunes 14:00-16:00"), modalidad (presencial/virtual).
+4. Entidad Intermedia: Investigador_Línea_Disponibilidad
+* Campos:
+o investigador_id (FK a Investigador).
+o linea_id (FK a Línea de Investigación).
+o disponibilidad_id (FK a Disponibilidad).
+* Propósito: Registrar todas las combinaciones válidas donde un investigador trabaja en una línea específica durante una franja horaria concreta.
+Flujo del Sistema:
+1. Registro de Investigadores:
+o Nombres y apellidos: "Dr. Carlos Rivera".
+o departamento: "Informática".
+o experiencia: 8.
+2. Definición de Líneas de Investigación:
+o nombre: "Machine Learning aplicado a Genética".
+o área: "Computación-Biología".
+3. Asignación de Disponibilidades:
+o franja_horaria: "Miércoles 09:00-11:00".
+o modalidad: "Virtual".
+Proceso Clave (Agrupamiento Automático):
+* El sistema cruza datos de la tabla intermedia.
+* Si ? 3 investigadores coinciden en línea y disponibilidad, se crea un grupo de investigación.
+Cree las funcionalidades necesarias para que el flujo se cumpla satisfactoriamente.
+Backend
+* Algoritmo de Agrupamiento: 2 puntos
+* Investigadores: 2 puntos
+* Líneas de Investigación: 2 puntos
+* Disponibilidad: 2 puntos
+* Tabla Intermedia: 2 puntos
+Frront-end
+Formulario en el cual el usuario registre a los investigadores junto con las líneas de investigación y disponibilidad.
+InvestigadorLínea de InvestigaciónDisponibilidadDra. MartínezBioinformática AvanzadaLunes 14:00-16:00Dr. LópezInteligencia ArtificialMiércoles 10:00-12:00Dra. MartínezGenómica ComputacionalViernes 09:00-11:00
+Verificar el agrupamiento de los investigadores (grupos de investigación).
+
+
